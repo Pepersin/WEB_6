@@ -1,0 +1,49 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Левая колонка: категории, как на главной -->
+    <div class="col-md-2 bg-light pt-4 border-end" style="min-height: 100vh;">
+      <h5 class="text-uppercase mb-4">Категории машин</h5>
+
+      <div class="mb-4">
+        <p class="fw-bold text-secondary mb-1">ЛЕГКОВЫЕ</p>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Седан</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Хэтчбэк</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Универсал</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Купе</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Кабриолет</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="fw-bold text-secondary mb-1">ВНЕДОРОЖНИКИ</p>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Универсал</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Кабриолет</a></li>
+          <li class="nav-item"><a href="#" class="nav-link text-dark ps-3">Ландо</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="col-md-10 pt-4">
+      <div class="card mx-auto" style="max-width: 800px;">
+        <div class="card-body">
+          <h2 class="card-title mb-3">{{ product.title }}</h2>
+          <p class="card-text">{{ product.detailed_desc|linebreaksbr }}</p>
+
+          <ul class="list-group list-group-flush my-4">
+            <li class="list-group-item"><strong>Категория:</strong> {{ product.category }}</li>
+            <li class="list-group-item"><strong>Цена:</strong> {{ product.price }}</li>
+            <li class="list-group-item"><strong>Гарантия:</strong> {{ product.warranty }}</li>
+          </ul>
+
+          <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Назад к товарам</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

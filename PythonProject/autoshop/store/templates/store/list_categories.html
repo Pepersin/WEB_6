@@ -1,0 +1,8 @@
+<h5 class="text-uppercase mb-4">Категории машин</h5>
+<ul class="nav flex-column">
+  {% for category in categories %}
+    <li class="nav-item">
+      <a href="{% url 'car_category' category.slug %}" class="nav-link text-dark ps-3">{{ category.name }}</a>
+    </li>
+  {% endfor %}
+</ul>

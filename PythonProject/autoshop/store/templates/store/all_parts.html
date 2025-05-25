@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выбор запчастей</title>
+</head>
+<body>
+    <h1>Доступные категории запчастей</h1>
+    {% if message %}
+        <p style="color: red;">{{ message }}</p>
+    {% endif %}
+
+    <ul>
+        {% for part in available_parts %}
+            <li><a href="{% url 'part_detail' part|lower %}">{{ part }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

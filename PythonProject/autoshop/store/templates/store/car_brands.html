@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Доступные марки машин</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Доступные марки машин</h1>
+    <ul>
+        {% for brand in car_brands %}
+            <li>{{ brand }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

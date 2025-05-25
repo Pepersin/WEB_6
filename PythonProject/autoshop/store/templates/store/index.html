@@ -1,0 +1,62 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% load car_tags %}
+
+{% block content %}
+<div class="row">
+  <!-- Сайдбар с категориями -->
+  <div class="col-md-2 bg-light pt-4 border-end" style="min-height: 100vh;">
+    <!-- Легковые -->
+    <div class="mb-4">
+      <p class="fw-bold text-secondary mb-1">ЛЕГКОВЫЕ</p>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a href="{% url 'car_category' 'sedan' %}" class="nav-link text-dark ps-3">Седан</a></li>
+        <li class="nav-item"><a href="{% url 'car_category' 'hatchback' %}" class="nav-link text-dark ps-3">Хэтчбэк</a></li>
+        <li class="nav-item"><a href="{% url 'car_category' 'wagon' %}" class="nav-link text-dark ps-3">Универсал</a></li>
+        <li class="nav-item"><a href="{% url 'car_category' 'coupe' %}" class="nav-link text-dark ps-3">Купе</a></li>
+        <li class="nav-item"><a href="{% url 'car_category' 'convertible' %}" class="nav-link text-dark ps-3">Кабриолет</a></li>
+      </ul>
+    </div>
+
+    <!-- Внедорожники -->
+    <div>
+      <p class="fw-bold text-secondary mb-1">ВНЕДОРОЖНИКИ</p>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a href="{% url 'car_detail' 'offroad_station_wagon' %}" class="nav-link text-dark ps-3">Универсал</a></li>
+        <li class="nav-item"><a href="{% url 'car_detail' 'offroad_convertible' %}" class="nav-link text-dark ps-3">Кабриолет</a></li>
+        <li class="nav-item"><a href="{% url 'car_detail' 'lando' %}" class="nav-link text-dark ps-3">Ландо</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <div class="col-md-10 pt-4">
+    <!-- Баннер -->
+    <div class="card mb-4 mx-auto" style="max-width: 900px;">
+      <img src="{% static 'store/images/bmw.jpg' %}" class="card-img-top img-fluid banner-img" alt="Машина">
+      <div class="card-body">
+        <h3>НОВИНКА МЕСЯЦА</h3>
+        <p>Эта модель — идеальное сочетание мощности и стиля. Доступна в автосалоне уже сейчас.</p>
+        <a href="#" class="btn btn-primary">Посмотреть</a>
+      </div>
+    </div>
+
+    <!-- Товары -->
+    <h4>Наши товары</h4>
+    <div class="row">
+      {% for product in products %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title }}</h5>
+            <p class="card-text">{{ product.desc|truncatewords:400 }}</p>
+            <p class="text-muted">Категория: {{ product.category|upper|default:"Не указано" }}</p>
+            <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
