@@ -1,0 +1,12 @@
+{% extends 'base.html' %} {% load static %} {% load car_tags %}
+{% block content%}
+
+<div class="card mb-4 mx-auto" style="max-width: 900px;">
+  <img src="{% static 'images/image.png' %}" class="card-img-top img-fluid banner-img" alt="Машина">
+  <div class="card-body">
+    <h3>НОВИНКА МЕСЯЦА</h3>
+    <p>Эта модель — идеальное сочетание мощности и стиля. Доступна в автосалоне уже сейчас.</p>
+    <a href="{% url 'cars_detail' car_slug=random_car.slug %}" class="btn btn-primary">Посмотреть</a>
+  </div>
+</div>
+{% endblock %}

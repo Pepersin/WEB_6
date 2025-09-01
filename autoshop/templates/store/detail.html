@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% block content %}
+<div class="col-md-10">
+      <div class="card mx-auto" style="max-width: 800px;">
+        <div class="card-body">
+          <h2 class="card-title mb-3">{{ car.name }}</h2>
+          <p class="card-text">{{ car.description|linebreaksbr }}</p>
+          <ul class="list-group list-group-flush my-4">
+            <li class="list-group-item"><strong>Год выпуска:</strong> {{ car.year }}</li>
+            <li class="list-group-item"><strong>Цена:</strong> {{ car.price }} ₽</li>
+          </ul>
+          <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Назад к товарам</a>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}
