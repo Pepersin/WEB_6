@@ -1,5 +1,4 @@
-{% load static %}
-{% load car_tags%}
+{% load static %} {% load car_tags%}
 <!DOCTYPE html>
 <html lang="ru">
   <head>
@@ -31,14 +30,20 @@
           <aside class="col-12 col-md-4 col-lg-3">
             <div class="card shadow-sm">
               <div class="card-body">
-                {% block category %}
-                {% get_categories as categories %}
-                <ul id="leftchapters">
-                  {% if cat_selected == 0 %}
-                  <li class="selected">Все категории</li>
+                {% block category %} {% get_categories as categories %}
+                <ul class="list-group">
+                  {% if cat_selected == 0 or cat_selected is None %}
+                  <li class="list-group-item active">Все категории</li>
                   {% else %}
-                  <li><a href="{% url 'cars' %}">Все категории</a></li>
+                  <li class="list-group-item">
+                    <a
+                      href="{% url 'cars' %}"
+                      class="text-decoration-none text-dark"
+                      >Все категории</a
+                    >
+                  </li>
                   {% endif %} {% show_categories cat_selected %}
+                  <li class="list-group-item">{% show_all_tags %}</li>
                 </ul>
                 {% endblock %}
               </div>

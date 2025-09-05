@@ -1,8 +1,10 @@
 {% if tags %}
-<p>Теги:</p>
-<ul class="tags-list">
-  {% for t in tags %}
-  <li><a href="{{t.get_absolute_url}}">{{t.name}}</a></li>
-  {% endfor %}
-</ul>
+<div class="mb-3">
+  <p class="text-muted mb-2">Теги:</p>
+  <div class="d-flex flex-wrap gap-1">
+    {% for t in tags %}
+      <a href="{{ t.get_absolute_url }}" class="badge bg-primary text-decoration-none">{{ t.name }}</a>
+    {% endfor %}
+  </div>
+</div>
 {% endif %}
