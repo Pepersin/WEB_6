@@ -6,9 +6,7 @@ import store.views as views
 register = template.Library()
 
 
-@register.simple_tag()
-def get_categories():
-    return views.cats_dv
+
 
 
 @register.inclusion_tag('store/list_categories.html')

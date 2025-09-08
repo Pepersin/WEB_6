@@ -1,6 +1,6 @@
 
 from django.contrib import admin, messages
-
+from django.utils.safestring import mark_safe
 from store.models import Car, CarDetails, Category
 
 
@@ -21,7 +21,7 @@ class PowerFilter(admin.SimpleListFilter):
 
 @admin.register(Car)
 class CarAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'category', 'price',
+    list_display = ('id', 'name', 'has_image', 'category', 'year', 'price',
                     'in_stock', 'count_tags', 'brief_info')
     list_display_links = ('id',)
     ordering = ['in_stock', 'name']
@@ -33,9 +33,17 @@ class CarAdmin(admin.ModelAdmin):
 
     list_filter = ['category__name', 'in_stock', PowerFilter]
 
-    fields = ('name', 'price', 'slug', 'category', 'tags')
+    fields = ('name', 'has_image', 'image', 'year',
+              'price', 'slug', 'category', 'tags')
     filter_horizontal = ['tags']
     prepopulated_fields = {"slug": ("name",)}
+    readonly_fields = ['has_image']
+
+    @admin.display(description='Изображение')
+    def has_image(self, car: Car):
+        if car.image:
+            return mark_safe(f"<img src='{car.image.url}' width=50>")
+        return "Без фото"
 
     @admin.display(description='Количество тегов')
     def count_tags(self, car: Car):

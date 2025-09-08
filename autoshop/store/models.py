@@ -45,6 +45,7 @@ class Car(models.Model):
         OUT_OF_STOCK = 0, 'Нет в наличии'
 
     name = models.CharField(max_length=100, verbose_name="Название")
+    image = models.ImageField(upload_to='photos/', blank=True, null=True, verbose_name='Изображение')
     description = models.TextField(blank=True, verbose_name="Описание")
     year = models.PositiveIntegerField(verbose_name="Год выпуска")
     price = models.IntegerField(verbose_name="Цена")
