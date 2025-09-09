@@ -2,8 +2,13 @@ from django.db.models.functions import Random
 from django.shortcuts import get_object_or_404, render, redirect
 from django.http import HttpResponseNotFound, HttpResponse
 import uuid
+from django.urls import reverse_lazy
+from django.views.generic import TemplateView, ListView, DetailView, FormView, CreateView, UpdateView, DeleteView
+from django.views import View
 from store.forms import AddCarForm, UploadFileForm
 from store.models import Car, Category, Tag
+from store.utils import DataMixin
+from django.core.paginator import Paginator
 
 
 menu = [
@@ -34,28 +39,46 @@ def download(request):
             handle_uploaded_file(form.cleaned_data['file'])
     else:
         form = UploadFileForm()
+
+    contact_list = Car.objects.all()
+    paginator = Paginator(contact_list, 3)  
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     context = {
         'menu': menu,
         'title': 'Загрузка файла',
-        'form': form
+        'form': form,
+        'page_obj': page_obj
     }
     return render(request, 'store/test.html', context)
 
 
-def add_car(request):
-    if request.method == 'POST':
-        form = AddCarForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('home')
-    else:
-        form = AddCarForm()
-    context = {
-        'title': 'Добавление автомобиля',
-        'menu': menu,
-        'form': form
-    }
-    return render(request, 'store/add_car.html', context)
+class AddCar(DataMixin, CreateView):
+    model = Car
+    template_name = 'store/add_car.html'
+    success_url = reverse_lazy('cars')
+    fields = '__all__'
+    title_page = 'Добавление автомобиля'
+
+    def form_valid(self, form):
+        form.save()
+        return super().form_valid(form)
+
+
+class CarUpdateView(DataMixin, UpdateView):
+    model = Car
+    template_name = "store/add_car.html"
+    fields = '__all__'
+    success_url = reverse_lazy('cars')
+    title_page = 'Редактирование автомобиля'
+
+
+class CarDeleteView(DataMixin, DeleteView):
+    model = Car
+    template_name = "store/delete_car.html"
+    success_url = reverse_lazy('cars')
+    title_page = 'Удаление автомобиля'
 
 
 def index(request):
@@ -67,52 +90,69 @@ def index(request):
     return render(request, 'store/index.html', context)
 
 
-def car_detail(request, car_slug):
-    car = get_object_or_404(Car, slug=car_slug)
-    category = get_object_or_404(Category, slug=car.category.slug)
-    context = {
-        'title': car.name,
-        'car': car,
-        'cat_selected': category.pk,
-        'menu': menu
-    }
-    return render(request, 'store/detail.html', context)
+class CarDetailView(DataMixin, DetailView):
+    model = Car
+    template_name = "store/detail.html"
+    slug_url_kwarg = 'car_slug'
+    context_object_name = 'car'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = context['car']
+        context['menu'] = menu
+        return context
+
+    def get_object(self, queryset=None):
+        return get_object_or_404(Car.stock, slug=self.kwargs[self.slug_url_kwarg])
 
 
-def cars(request):
-    cars = Car.stock.all()
-    context = {
-        'cars': cars,
-        'menu': menu,
-        'title': 'Автомобили'
-    }
-    return render(request, 'store/cars.html', context)
+class CarsView(DataMixin, ListView):
+    model = Car
+    template_name = "store/cars.html"
+    context_object_name = 'cars'
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Автомобили'
+        context['menu'] = menu
+        return context
+
+    def get_queryset(self):
+        return Car.stock.all()
 
 
-def show_category(request, category_slug):
-    category = get_object_or_404(Category, slug=category_slug)
-    cars = Car.stock.filter(category_id=category.pk)
-    data = {
-        'title': f'Категория: {category.name}',
-        'cars': cars,
-        'cat_selected': category.pk,
-        'menu': menu
+class CategoryViem(DataMixin, ListView):
+    template_name = 'store/cars.html'
+    context_object_name = 'cars'
+    allow_empty = False
 
-    }
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(**kwargs)
+        category = context['cars'][0].category
+        context['title'] = f'Категория: {category.name}'
+        context['menu'] = menu
+        context['cat_selected'] = category.id
+        return context
 
-    return render(request, 'store/cars.html', context=data)
+    def get_queryset(self):
+        return Car.stock.filter(category__slug=self.kwargs['category_slug']).select_related('category')
 
 
-def show_tag_list(request, tag_slug):
-    tag = get_object_or_404(Tag, slug=tag_slug)
-    cars = tag.tags.filter(in_stock=Car.Status.IN_STOCK)
-    data = {
-        'title': f'Тег: {tag.name}',
-        'cars': cars,
-        'cat_selected': None,
-        'menu': menu
-    }
-    return render(request, 'store/cars.html', context=data)
+class TagViem(DataMixin, ListView):
+    template_name = 'store/cars.html'
+    context_object_name = 'cars'
+    allow_empty = False
+
+    def get_context_data(self, *, object_list=None, **kwargs):
+        context = super().get_context_data(**kwargs)
+        tag = get_object_or_404(Tag, slug=self.kwargs['tag_slug'])
+        context['title'] = f'Тег: {tag.name}'
+        context['menu'] = menu
+        context['cat_selected'] = None
+        return context
+
+    def get_queryset(self):
+        return Car.stock.filter(tags__slug=self.kwargs['tag_slug']).select_related('category')
 
 
 def page_not_found(request, exception):

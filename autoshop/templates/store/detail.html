@@ -5,7 +5,7 @@
         <div class="card-body">
           <h2 class="card-title mb-3">{{ car.name }}</h2>
           {% if car.image %}
-            <img  class="img-article-left" src="{{ car.image.url }}" alt="{{ car.name }}" />
+            <img  class="card-img-top img-fluid banner-img car-photo" src="{{ car.image.url }}" alt="{{ car.name }}" />
           {% endif %}
           <p class="card-text">{{ car.description|linebreaksbr }}</p>
           <ul class="list-group list-group-flush my-4">
@@ -23,7 +23,7 @@
           </li>
 
           </ul>
-          <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Назад к товарам</a>
+          <a href="{% url 'cars' %}" class="btn btn-outline-secondary">← Назад к товарам</a>
         </div>
       </div>
     </div>

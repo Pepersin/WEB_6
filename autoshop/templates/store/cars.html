@@ -1,20 +1,57 @@
-{% extends 'base.html' %}
-{% load car_tags%}
-{% block content %}
-<h1> {{ title }} </h1>
-<div class="list-group">
-<ul>
+{% extends 'base.html' %} {% load car_tags%} {% block content %}
+<h1>{{ title }}</h1>
+<div class="row">
   {% for car in cars %}
-  <li>
-    <h2>{{car.name}}</h2>
-    <p>{{car.description}}</p>
-    <p><a href="{{car.get_absolute_url}}">Подробно</a></p>
-    {% if not forloop.last %}
-    <hr />
-    {% endif %}
-  </li>
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      {% if car.image %}
+      <img
+        src="{{ car.image.url }}"
+        class="card-img-top car-photo"
+        alt="{{ car.name }}"
+      />
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{car.name}}</h5>
+        <p class="card-text">{{car.description}}</p>
+        <a href="{{car.get_absolute_url}}" class="btn btn-primary">Подробно</a>
+      </div>
+    </div>
+  </div>
   {% endfor %}
-</ul>
 </div>
-{% endblock %} 
-
+{% endblock %} {% block navigation %} {% if page_obj.has_other_pages %}
+<nav aria-label="Навигация по страницам">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="?page={{page_obj.previous_page_number}}"
+        aria-label="Предыдущая"
+      >
+        <span aria-hidden="true">&lt;</span>
+      </a>
+    </li>
+    {% endif %} {% for p in paginator.page_range %} {% if page_obj.number == p %}
+    <li class="page-item active" aria-current="page">
+      <span class="page-link">{{ p }}</span>
+    </li>
+    {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ p }}">{{ p }}</a>
+    </li>
+    {% endif %} {% endfor %} {% if page_obj.has_next %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="?page={{ page_obj.next_page_number}}"
+        aria-label="Следующая"
+      >
+        <span aria-hidden="true">&gt;</span>
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %} {% endblock %}
