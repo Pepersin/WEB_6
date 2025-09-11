@@ -1,5 +1,4 @@
-{% load static %}
-{% load car_tags%}
+{% load static %} {% load car_tags%}
 <!DOCTYPE html>
 <html lang="ru">
   <head>
@@ -13,10 +12,39 @@
       <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
           <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav mb-2 mb-lg-0">
+            <ul class="navbar-nav mb-2 mb-lg-0 me-auto">
               {% for item in menu %}
-              <li class="nav-item"><a class="nav-link" href="{% url item.url_name %}">{{ item.title }}</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url item.url_name %}"
+                  >{{ item.title }}</a
+                >
+              </li>
               {% endfor %}
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center">
+              {% if user.is_authenticated %}
+              <li class="nav-item">
+                <span class="navbar-text me-2"><a href="{% url 'users:profile' %}">{{ user.username }}</a></span>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="btn btn-outline-light btn-sm"
+                  href="{% url 'users:logout' %}"
+                  >Выйти</a
+                >
+              </li>
+              {% else %}
+              <li class="nav-item me-2">
+                <a
+                  class="btn btn-outline-light btn-sm"
+                  href="{% url 'users:login' %}"
+                  >Войти</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-primary btn-sm" href="{% url "users:register" %}">Регистрация</a>
+              </li>
+              {% endif %}
             </ul>
           </div>
         </div>
@@ -25,32 +53,9 @@
     <main class="flex-grow-1 py-4">
       <div class="container">
         <div class="row g-4">
-          <aside class="col-12 col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-              <div class="card-body">
-                {% block category %} 
-                
-                <ul class="list-group">
-                  {% if cat_selected == 0 or cat_selected is None %}
-                  <li class="list-group-item active">Все категории</li>
-                  {% else %}
-                  <li class="list-group-item">
-                    <a
-                      href="{% url 'cars' %}"
-                      class="text-decoration-none text-dark"
-                      >Все категории</a
-                    >
-                  </li>
-                  {% endif %} {% show_categories cat_selected %}
-                  {% show_all_tags %}
-                </ul>
-                {% endblock %}
-              </div>
-            </div>
-          </aside>
+          {% block category %} {% endblock %}
           <section class="col-12 col-md-8 col-lg-9">
-            {% block content %}{% endblock %}
-            {% block navigation %}{% endblock %}
+            {% block content %}{% endblock %} {% block navigation %}{% endblock %}
           </section>
         </div>
       </div>

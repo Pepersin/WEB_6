@@ -1,4 +1,20 @@
 {% extends 'base.html' %}
+{% load car_tags%}
+{% block category %}
+<aside class="col-12 col-md-4 col-lg-3">
+<ul class="list-group">
+  {% if cat_selected == 0 or cat_selected is None %}
+  <li class="list-group-item active">Все категории</li>
+  {% else %}
+  <li class="list-group-item">
+    <a href="{% url 'cars' %}" class="text-decoration-none text-dark"
+      >Все категории</a
+    >
+  </li>
+  {% endif %} {% show_categories cat_selected %} {% show_all_tags %}
+</ul>
+</aside>
+{% endblock %}
 {% block content %}
 <div class="col-md-10">
       <div class="card mx-auto" style="max-width: 800px;">
@@ -21,8 +37,11 @@
                 <a href="{{ t.get_absolute_url }}" class="badge bg-primary text-decoration-none">{{ t.name }}</a>
               {% endfor %}
           </li>
-
           </ul>
+          {% if perms.store.edit_car %}
+          <p ><a href="{% url 'update_car' car.id %}" class="btn btn-outline-secondary">Редактировать</a></p>
+          {% endif %}
+
           <a href="{% url 'cars' %}" class="btn btn-outline-secondary">← Назад к товарам</a>
         </div>
       </div>

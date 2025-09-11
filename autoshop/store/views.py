@@ -9,6 +9,8 @@ from store.forms import AddCarForm, UploadFileForm
 from store.models import Car, Category, Tag
 from store.utils import DataMixin
 from django.core.paginator import Paginator
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 
 
 menu = [
@@ -31,6 +33,7 @@ def handle_uploaded_file(f):
             destination.write(chunk)
 
 
+@login_required
 def download(request):
 
     if request.method == "POST":
@@ -41,7 +44,7 @@ def download(request):
         form = UploadFileForm()
 
     contact_list = Car.objects.all()
-    paginator = Paginator(contact_list, 3)  
+    paginator = Paginator(contact_list, 3)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -54,19 +57,17 @@ def download(request):
     return render(request, 'store/test.html', context)
 
 
-class AddCar(DataMixin, CreateView):
+class AddCar(LoginRequiredMixin, PermissionRequiredMixin, DataMixin, CreateView):
+    permission_required = 'store.add_car'
     model = Car
     template_name = 'store/add_car.html'
     success_url = reverse_lazy('cars')
     fields = '__all__'
     title_page = 'Добавление автомобиля'
 
-    def form_valid(self, form):
-        form.save()
-        return super().form_valid(form)
 
-
-class CarUpdateView(DataMixin, UpdateView):
+class CarUpdateView(LoginRequiredMixin, PermissionRequiredMixin, DataMixin, UpdateView):
+    permission_required = 'store.edit_car'
     model = Car
     template_name = "store/add_car.html"
     fields = '__all__'
