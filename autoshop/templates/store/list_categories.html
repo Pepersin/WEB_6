@@ -1,7 +1,0 @@
-{% for cat in categories %}
-    {% if cat.id == category_selected_id %}
-        <li class="list-group-item active">{{cat.name}}</li>
-    {% else %}
-    <li class="list-group-item"><a href="{{ cat.get_absolute_url }}" class="text-decoration-none text-dark">{{cat.name}}</a></li>
-    {% endif %}
-{% endfor %}

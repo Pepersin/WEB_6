@@ -1,9 +1,0 @@
-{% extends 'base.html' %}
-{% block content %}
-<p>Вы уверены, что хотите удалить автомобиль "{{ car.name }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Удалить</button>
-    <a href="{% url 'cars' %}">Отмена</a>
-</form>
-{% endblock %}
