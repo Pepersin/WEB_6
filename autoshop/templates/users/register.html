@@ -1,0 +1,60 @@
+{% extends 'base.html' %} 
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h1 class="card-title mb-0 text-center">
+                    <i class="fas fa-user-plus me-2"></i>Регистрация
+                </h1>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Добро пожаловать!</strong> Заполните форму для создания нового аккаунта.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}" />
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    
+                    {% for f in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="{{ f.id_for_label }}">
+                                {{ f.label }}
+                            </label>
+                            {{ f }}
+                            {% if f.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ f.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <p class="text-muted">
+                            Уже есть аккаунт? 
+                            <a href="{% url 'users:login' %}" class="text-decoration-none fw-bold">
+                                Войти
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
